@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   PAGE PRINCIPALE
+===================================================== */
+
+.dashboard-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 18px 24px 100px;
+  box-sizing: border-box;
+  background-color: #f4f5f7;
+}
+
+.dashboard-main {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   PARTIE HAUTE : DEUX COLONNES
+===================================================== */
+
+.dashboard-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+  column-gap: 24px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Colonne gauche : Pred1 */
+
+.dashboard-pred1 {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Colonne droite : Pred2 + Pred4 */
+
+.dashboard-right {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 30px;
+  box-sizing: border-box;
+}
+
+.dashboard-pred2 {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.dashboard-pred4 {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   PARTIE BASSE : Pred3 SUR TOUTE LA LARGEUR
+===================================================== */
+
+.dashboard-pred3 {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Empêche les éléments internes de déborder
+   de leur colonne */
+
+.dashboard-pred1 > *,
+.dashboard-pred2 > *,
+.dashboard-pred4 > *,
+.dashboard-pred3 > * {
+  max-width: 100%;
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.dashboard-navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* =====================================================
+   ÉCRANS MOYENS
+===================================================== */
+
+@media (max-width: 1100px) {
+  .dashboard-page {
+    padding: 18px 18px 100px;
+  }
+
+  .dashboard-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 18px;
+  }
+
+  .dashboard-main {
+    gap: 36px;
+  }
+
+  .dashboard-right {
+    gap: 24px;
+  }
+}
+
+/* =====================================================
+   TÉLÉPHONES ET PETITS ÉCRANS
+===================================================== */
+
+@media (max-width: 760px) {
+  .dashboard-page {
+    padding: 16px 12px 90px;
+  }
+
+  .dashboard-top {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+
+  .dashboard-right {
+    gap: 24px;
+  }
+
+  .dashboard-main {
+    gap: 30px;
+  }
+}

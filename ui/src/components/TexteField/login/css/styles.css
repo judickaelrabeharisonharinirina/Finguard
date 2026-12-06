@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* Tous les font-style doivent être 'normal' */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@theme {
+  --font-poppins: 'Poppins', sans-serif;
+}
+
+.form {
+    width: 651px;
+}
+
+.form form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.form label {
+    font-family: Poppins, sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 24px;
+    color: #2563EB;
+    margin-left: 20px;
+    margin-bottom: 11px;
+}
+
+/* Nouveau wrapper pour positionner l'icône */
+.input-container {
+    position: relative;
+    width: 651px;
+    display: flex;
+    align-items: center;
+}
+
+.form input {
+    width: 100%;
+    height: 76px;
+    box-sizing: border-box;
+
+    /* Padding ajusté : 20px à gauche, 65px à droite pour ne pas cacher le texte sous l'icône */
+    padding: 0 65px 0 20px;
+
+    background: #FFFFFF;
+    border: none;
+    border-radius: 20px;
+
+    font-family: Poppins, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #0F172A;
+    outline: none;
+
+    box-shadow: inset 0 1px 4px 2px rgba(15, 23, 42, 0.08);
+}
+
+.form input::placeholder {
+    color: #BFBFBF;
+    opacity: 0.8;
+}
+
+.form input:focus {
+    outline: none;
+}
+
+/* Alignement de l'icône SVG à droite */
+.input-icon {
+    position: absolute;
+    right: 20px;
+    pointer-events: none; /* Laisse passer le clic vers le champ */
+}

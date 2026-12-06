@@ -1,0 +1,79 @@
+@import "tailwindcss";
+/* Personnalisation du bouton de défilement (thumb) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 18px;
+  border-radius: 6px;
+  background-color: #62728d;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 28px;
+  height: 18px;
+  border-radius: 6px;
+  background-color: #62728d;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Tous les font-style doivent être 'normal' */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@theme {
+  --font-poppins: 'Poppins', sans-serif;
+}
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Force l'alignement GPU pour éviter les sous-pixels hachés */
+.transform-gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}

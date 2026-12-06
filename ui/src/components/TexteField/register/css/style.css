@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Tous les font-style doivent être 'normal' */
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('../../../../../assets/font/Poppins/400/Poppins-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@theme {
+  --font-poppins: 'Poppins', sans-serif;
+}
+
+.form {
+    width: 100%;
+    max-width: 300px;
+}
+
+.form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Passage de 8px à 0px pour coller le label au champ */
+}
+
+.font-light {
+
+    font-weight: 300;
+
+    margin-bottom: -4px; /* Tire le mot Confirmer vers le bas pour le rapprocher */
+    line-height: 0;      /* Enlève la hauteur de ligne inutile */
+}
+
+.input-container {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    height: 76px; /* Conservé à 76px */
+}
+
+.input-container input {
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0 55px 0 20px;
+
+    border: none;
+    outline: none;
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.08),
+        inset 0 -1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.input-container input::placeholder {
+    color: #bfbfbf;
+    opacity: 0.8;
+}
+
+.input-container input:focus {
+    outline: none;
+}
+
+.input-icon {
+    position: absolute;
+
+    width: 40px;
+    height: 40px;
+
+    right: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+.label{
+  font-style: light;
+  font-family: 'Poppins',sans-serif;
+}

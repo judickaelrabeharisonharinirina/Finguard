@@ -1,0 +1,208 @@
+/* ============================================================
+   FinGuard — Mot de passe oublié (forgot.svg)
+   Desktop (>= 1180px) : mêmes dimensions que le design (1600 x 864),
+   mises à l'échelle proportionnellement si l'écran est plus étroit.
+   En dessous : version empilée responsive (tablette / mobile).
+   ============================================================ */
+
+.wrap {
+  container-type: inline-size;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+}
+
+.stage {
+  /* 1u = 1px du design tant que l'écran fait >= 1640px de large */
+  --u: min(1px, calc(100cqw / 1640));
+  width: 100%;
+  padding: 16px;
+  color: #64748b;
+  box-sizing: border-box;
+}
+
+.card {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25), 0 0 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------------- Panneau gauche (mobile) ---------------- */
+.left {
+  position: relative;
+  padding: 24px 20px 28px;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 140% 120% at 50% 0%, rgba(111, 0, 255, 0.2) 62%, rgba(255, 255, 255, 0.2) 100%),
+    #ffffff;
+  box-shadow: 4px 4px 8px rgba(179, 179, 179, 0.25), -4px -4px 8px rgba(179, 179, 179, 0.25);
+}
+.logo { display: block; width: min(100%, 320px); height: auto; margin: 0 auto 16px; }
+.tagline { margin: 0 0 8px; font-size: 16px; line-height: 1.5; font-weight: 400; color: #64748b; }
+.lead { margin: 0 0 20px; font-size: 14px; line-height: 1.6; font-weight: 400; color: #a8a8b3; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 18px; }
+.step { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(100, 116, 139, 0.8); }
+.ring {
+  box-sizing: border-box;
+  width: 34px; height: 34px;
+  flex: none;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #bfbfbf;
+  box-shadow: inset 0 0 0 1.5px rgba(138, 56, 245, 0.47);
+  font-size: 14px;
+  color: rgba(100, 116, 139, 0.8);
+}
+.stepActive { color: #6f00ff; }
+.stepActive .ring { border-color: #6f00ff; color: #8a38f5; }
+@media (max-width: 520px) { .step:not(.stepActive) .stepLabel { display: none; } }
+
+/* ---------------- Panneau droit (mobile) ---------------- */
+.right { display: flex; flex-direction: column; gap: 14px; padding: 28px 20px 24px; }
+.form { display: contents; }
+.title { margin: 0; text-align: center; font-size: 26px; line-height: 1.25; font-weight: 400; color: #2563eb; }
+.desc { margin: 0; font-size: 14px; line-height: 1.55; font-weight: 400; color: #64748b; }
+.dbr { display: none; }
+
+.fieldLabel { font-size: 15px; line-height: 1.5; color: #2563eb; }
+.field { position: relative; }
+.input {
+  box-sizing: border-box;
+  width: 100%; height: 56px;
+  padding: 0 52px 0 18px;
+  border: 0; outline: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
+  font: inherit; font-size: 14px; color: #1e293b;
+}
+.input::placeholder { color: rgba(191, 191, 191, 0.8); }
+.input:focus-visible { box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25), 0 0 0 2px rgba(37, 99, 235, 0.45); }
+.eye {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  width: 38px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0;
+}
+.eye svg { width: 100%; height: 100%; display: block; }
+
+.keyControl {
+  display: flex; height: 64px; border-radius: 15px; overflow: hidden; background: #fff;
+  box-shadow: inset -4px -4px 8px rgba(179, 179, 179, 0.25), inset 4px 4px 8px rgba(179, 179, 179, 0.25);
+}
+.keyInput {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  text-align: center; font: inherit; font-size: 14px; letter-spacing: 0.04em; color: #1e293b;
+}
+.keyInput::placeholder { color: #d9d9d9; letter-spacing: 0; }
+.keyBtn {
+  flex: none; width: 120px; border: 0; border-left: 1px solid #64748b; cursor: pointer;
+  background: #2563eb; color: #fff; font: inherit; font-size: 14px; font-weight: 700;
+}
+
+.btn {
+  height: 51px; border: 0; border-radius: 15px; cursor: pointer;
+  background: #2563eb; color: #fff; font: inherit; font-size: 16px; font-weight: 700;
+  transition: filter 0.15s ease;
+}
+.btn:hover:not(:disabled), .keyBtn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled, .keyBtn:disabled { opacity: 0.6; cursor: wait; }
+.btn:focus-visible, .keyBtn:focus-visible { outline: 2px solid #8a38f5; outline-offset: 2px; }
+
+.msg { margin: 0; min-height: 0; font-size: 13px; line-height: 1.4; color: #dc2626; }
+.msgOk { color: #15803d; }
+
+.keyBox {
+  box-sizing: border-box; width: 100%; height: 64px; display: grid; place-items: center;
+  border-radius: 20px; background: #fff; box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
+  font-size: 20px; font-weight: 500; letter-spacing: 0.08em; color: #2563eb; user-select: all;
+}
+.linkBtn { padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: #2563eb; cursor: pointer; text-decoration: underline; }
+.linkBtn:hover { color: #153885; }
+
+.foot { margin: 0; text-align: center; font-size: 12px; color: #64748b; }
+.foot a, .foot button { color: #2563eb; text-decoration: none; }
+.foot button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.dots { display: flex; justify-content: center; gap: 8px; }
+.dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(191, 191, 191, 0.42); }
+.dots .dotActive { background: #64748b; opacity: 0.4; }
+
+/* ============================================================
+   DESKTOP — coordonnées du design (origine = coin haut-gauche du cadre blanc)
+   ============================================================ */
+@container (min-width: 1180px) {
+  .stage { padding: 0; }
+  .card {
+    max-width: none;
+    width: calc(1600 * var(--u)); height: calc(864 * var(--u));
+    margin: calc(20 * var(--u)) auto;
+    border-radius: calc(80 * var(--u));
+    font-size: 0;
+  }
+  .right, .form { display: contents; }
+  .dbr { display: inline; }
+
+  .left {
+    position: absolute; left: 0; top: 0; width: calc(889 * var(--u)); height: calc(864 * var(--u));
+    padding: 0; border-radius: calc(80 * var(--u));
+    background:
+      radial-gradient(ellipse calc(916.064 * var(--u)) calc(851.5 * var(--u)) at calc(445 * var(--u)) 0, rgba(111, 0, 255, 0.2) 67.84%, rgba(255, 255, 255, 0.2) 90.1%),
+      #ffffff;
+    box-shadow: calc(4 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)) rgba(179, 179, 179, 0.25), calc(-4 * var(--u)) calc(-4 * var(--u)) calc(8 * var(--u)) rgba(179, 179, 179, 0.25);
+  }
+  .logo { position: absolute; left: calc(45 * var(--u)); top: calc(35.5 * var(--u)); width: calc(759 * var(--u)); height: calc(240 * var(--u)); margin: 0; }
+  .tagline { position: absolute; left: calc(100 * var(--u)); top: calc(314.6 * var(--u)); margin: 0; white-space: nowrap; font-size: calc(24 * var(--u)); line-height: calc(36 * var(--u)); color: #64748b; }
+  .lead { position: absolute; left: calc(101 * var(--u)); top: calc(349.6 * var(--u)); margin: 0; white-space: nowrap; font-size: calc(24 * var(--u)); line-height: calc(36 * var(--u)); color: #bfbfbf; }
+
+  .steps { display: block; }
+  .step { position: absolute; gap: calc(3.5 * var(--u)); font-size: calc(20 * var(--u)); line-height: 1; }
+  .step1 { left: calc(41 * var(--u)); top: calc(508 * var(--u)); }
+  .step2 { left: calc(289 * var(--u)); top: calc(631 * var(--u)); }
+  .step3 { left: calc(537 * var(--u)); top: calc(754 * var(--u)); }
+  .ring { width: calc(50 * var(--u)); height: calc(50 * var(--u)); border-width: calc(1.5 * var(--u)); box-shadow: inset 0 0 0 calc(1.5 * var(--u)) rgba(138, 56, 245, 0.47); font-size: calc(20 * var(--u)); }
+  .stepActive { color: #6f00ff; }
+  .stepLabel { white-space: nowrap; }
+  .step:not(.stepActive) .stepLabel { display: inline; }
+
+  .title { position: absolute; left: calc(889 * var(--u)); width: calc(711 * var(--u)); top: calc(118.5 * var(--u)); margin: 0; text-align: center; font-size: calc(40 * var(--u)); line-height: calc(60 * var(--u)); }
+  .desc { position: absolute; left: calc(911 * var(--u)); top: calc(312.85 * var(--u)); margin: 0; white-space: nowrap; font-size: calc(14 * var(--u)); line-height: calc(21.5 * var(--u)); }
+
+  /* Étape 1 : champ email / pseudo */
+  .f1Input { position: absolute; left: calc(920 * var(--u)); top: calc(380 * var(--u)); width: calc(651 * var(--u)); height: calc(76 * var(--u)); }
+  .field0 { top: calc(380 * var(--u)); }
+  .f1Msg { position: absolute; left: calc(920 * var(--u)); top: calc(466 * var(--u)); width: calc(651 * var(--u)); }
+  .f1Btn { position: absolute; left: calc(1328 * var(--u)); top: calc(544 * var(--u)); width: calc(151 * var(--u)); height: calc(51 * var(--u)); border-radius: calc(15 * var(--u)); font-size: calc(16 * var(--u)); }
+
+  /* Étape 2 : clé utilisateur + bouton vérifier */
+  .keyControl { position: absolute; left: calc(1019 * var(--u)); top: calc(414.5 * var(--u)); width: calc(395 * var(--u)); height: calc(83 * var(--u)); border-radius: calc(15 * var(--u)); }
+  .keyInput { font-size: calc(12 * var(--u)); }
+  .keyBtn { width: calc(154 * var(--u)); font-size: calc(13 * var(--u)); }
+  .f2Msg { position: absolute; left: calc(1019 * var(--u)); top: calc(506 * var(--u)); width: calc(395 * var(--u)); }
+
+  /* Étape 3 : mots de passe */
+  .fieldLabel { position: absolute; left: calc(938.5 * var(--u)); margin: 0; white-space: nowrap; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); }
+  .lab1 { top: calc(400.4 * var(--u)); }
+  .lab2 { top: calc(536.4 * var(--u)); }
+  .field { position: absolute; left: calc(920 * var(--u)); width: calc(651 * var(--u)); height: calc(76 * var(--u)); }
+  .field1 { top: calc(429 * var(--u)); }
+  .field2 { top: calc(565 * var(--u)); }
+  .field .input { height: calc(76 * var(--u)); padding: 0 calc(56 * var(--u)) calc(5 * var(--u)) calc(20 * var(--u)); border-radius: calc(20 * var(--u)); font-size: calc(13 * var(--u)); }
+  .eye { right: calc(22 * var(--u)); width: calc(38 * var(--u)); height: calc(24 * var(--u)); }
+  .f3Msg { position: absolute; left: calc(920 * var(--u)); top: calc(646 * var(--u)); width: calc(651 * var(--u)); }
+  .f3Btn { position: absolute; left: calc(966 * var(--u)); top: calc(713 * var(--u)); width: calc(561 * var(--u)); height: calc(51 * var(--u)); border-radius: calc(15 * var(--u)); font-size: calc(20 * var(--u)); }
+
+  /* Étape 3 terminée : nouvelle clé */
+  .keyBox { position: absolute; left: calc(920 * var(--u)); top: calc(429 * var(--u)); width: calc(651 * var(--u)); height: calc(76 * var(--u)); border-radius: calc(20 * var(--u)); font-size: calc(24 * var(--u)); }
+  .dlBtn { position: absolute; left: calc(920 * var(--u)); top: calc(520 * var(--u)); font-size: calc(14 * var(--u)); }
+
+  .msg { font-size: calc(13 * var(--u)); }
+  .linkBtn { font-size: calc(13 * var(--u)); }
+
+  .foot { position: absolute; left: calc(967 * var(--u)); width: calc(500 * var(--u)); top: calc(799 * var(--u)); margin: 0; font-size: calc(10 * var(--u)); line-height: calc(15 * var(--u)); }
+  .dots { position: absolute; left: calc(1188 * var(--u)); top: calc(840 * var(--u)); gap: calc(8 * var(--u)); }
+  .dots span { width: calc(9 * var(--u)); height: calc(9 * var(--u)); }
+}

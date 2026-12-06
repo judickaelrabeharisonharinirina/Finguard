@@ -51,11 +51,11 @@ pipeline {
     stage('Deploy') {
       steps {
         sh '''
+          docker rm -f database || true
           docker-compose -f ${COMPOSE_FILE} up -d --force-recreate api-database
         '''
       }
     }
-
     stage('Health Check') {
       steps {
         sh '''

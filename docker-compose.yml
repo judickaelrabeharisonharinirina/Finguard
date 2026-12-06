@@ -1,0 +1,259 @@
+services:
+  api-prediction:
+    build:
+      context: .
+      dockerfile: ./api/Dockerfile
+    container_name: prediction
+    command: uvicorn api.prediction.api:app --host 0.0.0.0 --port 8000
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+      LOGIN_API_URL: "http://api-login:8007"
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-database:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: database
+    command: ["uvicorn", "api:app", "--app-dir", "/app/database", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+      DOCKER_SOCK: /var/run/docker.sock
+      TARGET_HOST: host.docker.internal
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-company:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: company
+    command: ["uvicorn", "api:app", "--app-dir", "/app/company", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+    ports:
+      - "8002:8002"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-dashboard:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: dashboard
+    command: ["uvicorn", "api:app", "--app-dir", "/app/dashboard", "--host", "0.0.0.0", "--port", "8003"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+      LOGIN_API_URL: "http://api-login:8007"
+    depends_on:
+      - api-login
+    ports:
+      - "8003:8003"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-historique:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: historique
+    command: ["uvicorn", "api:app", "--app-dir", "/app/historique", "--host", "0.0.0.0", "--port", "8004"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+      LOGIN_API_URL: "http://api-login:8007"
+    ports:
+      - "8004:8004"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-entreprise:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: entreprise
+    command: ["uvicorn", "api:app", "--app-dir", "/app/entreprise", "--host", "0.0.0.0", "--port", "8005"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+      LOGIN_API_URL: "http://api-login:8007"
+    ports:
+      - "8005:8005"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-login:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: login
+    command: ["uvicorn", "api:app", "--app-dir", "/app/login", "--host", "0.0.0.0", "--port", "8007"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+    ports:
+      - "8007:8007"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-profile:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: profile_api
+    command: ["uvicorn", "api:app", "--app-dir", "/app/profile", "--host", "0.0.0.0", "--port", "8008"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+    ports:
+      - "8008:8008"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-profile-8010:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: profile_db
+    command: ["uvicorn", "db:app", "--app-dir", "/app/profile", "--host", "0.0.0.0", "--port", "8010"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+      DOCKER_SOCK: /var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8010:8010"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-register:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: register
+    command: ["uvicorn", "api:app", "--app-dir", "/app/register", "--host", "0.0.0.0", "--port", "8011"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+    ports:
+      - "8011:8011"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-forgot:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: forgot
+    command: ["uvicorn", "api:app", "--app-dir", "/app/forgot", "--host", "0.0.0.0", "--port", "8012"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+    ports:
+      - "8012:8012"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  api-profile-8090:
+    build:
+      context: .
+      dockerfile: ./api/Dockerfile
+    container_name: profile_service
+    command: ["uvicorn", "service:app", "--app-dir", "/app/api/profile", "--host", "0.0.0.0", "--port", "8090"]
+    environment:
+      PYTHONPATH: /app
+      DB_HOST: finguard_db
+      DB_PORT: "5432"
+      DB_NAME: finguard_db
+      DB_USER: ekynoxs
+      DB_PASSWORD: Lauma123
+      DOCKER_SOCK: /var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8090:8090"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+  frontend:
+    build: ./ui
+    container_name: finguard_frontend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
+networks:
+  finguard-net:
+    external: true

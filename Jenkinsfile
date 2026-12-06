@@ -32,13 +32,12 @@ pipeline {
 
     stage('Push to Docker Hub') {
       steps {
-        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials-id', usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
           sh '''
             echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin
 
-            # Exemple avec le service api-database (adapte le nom d'image selon ton compose / Dockerfile)
-            docker tag ${COMPOSE_FILE%.yml}_api-database:latest ${DH_USER}/finguard-api-database:${IMAGE_TAG}
-            docker tag ${COMPOSE_FILE%.yml}_api-database:latest ${DH_USER}/finguard-api-database:latest
+            docker tag finguard-api-database:latest ${DH_USER}/finguard-api-database:${IMAGE_TAG}
+            docker tag finguard-api-database:latest ${DH_USER}/finguard-api-database:latest
 
             docker push ${DH_USER}/finguard-api-database:${IMAGE_TAG}
             docker push ${DH_USER}/finguard-api-database:latest

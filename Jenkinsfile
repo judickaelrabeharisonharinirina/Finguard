@@ -5,8 +5,9 @@ pipeline {
     COMPOSE_FILE = "docker-compose.yml"
     DOCKERHUB_USER = "judickael040"
     IMAGE_TAG = "${env.BUILD_NUMBER}"
-    // Liste complète de tes services
+    // Tous les services applicatifs (12 APIs + frontend)
     SERVICES = "api-prediction api-database api-company api-dashboard api-historique api-entreprise api-login api-profile api-profile-8010 api-register api-forgot api-profile-8090 frontend"
+    // Conteneurs applicatifs recréés à chaque deploy (on garde finguard_db intact)
     CONTAINERS = "prediction database company dashboard historique entreprise login profile_api profile_db register forgot profile_service finguard_frontend"
   }
 
@@ -60,7 +61,8 @@ pipeline {
       steps {
         sh '''
           docker rm -f $CONTAINERS || true
-          docker-compose -f ${COMPOSE_FILE} up -d --force-recreate
+          docker-compose -f ${COMPOSE_FILE} up -d --force-recreate --no-deps $SERVICES
+          docker-compose -f ${COMPOSE_FILE} up -d finguard_db
         '''
       }
     }
@@ -70,9 +72,12 @@ pipeline {
         sh '''
           sleep 5
           for port in 8000 8001 8002 8003 8004 8005 8007 8008 8010 8011 8012 8090; do
-            echo "Checking port $port..."
-            curl -fsS http://host.docker.internal:${port}/status || curl -fsS http://host.docker.internal:${port}/docs > /dev/null || echo "Warning: port $port not ready yet"
+            echo "Checking API port $port..."
+            curl -fsS http://host.docker.internal:${port}/status || curl -fsS http://host.docker.internal:${port}/docs > /dev/null || echo "Warning: API port $port not ready yet"
           done
+
+          echo "Checking Frontend port 3000..."
+          curl -fsS http://host.docker.internal:3000 > /dev/null || echo "Warning: Frontend port 3000 not ready yet"
         '''
       }
     }

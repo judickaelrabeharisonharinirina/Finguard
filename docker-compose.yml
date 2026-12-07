@@ -51,14 +51,14 @@ services:
       POSTGRES_USER: ekynoxs
       POSTGRES_PASSWORD: Lauma123
       POSTGRES_DB: finguard_db
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./init-db:/docker-entrypoint-initdb.d
     ports:
       - "5432:5432"
-    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./finguard_db_backup.sql:/docker-entrypoint-initdb.d/01-backup.sql
     networks:
       - finguard-net
+    restart: unless-stopped
 
   api-company:
     build:

@@ -85,8 +85,26 @@ pipeline {
     stage('Deploy') {
       steps {
         sh '''
-          docker rm -f $CONTAINERS finguard_db || true
+          docker rm -f $CONTAINERS || true
           docker-compose -f ${COMPOSE_FILE} up -d finguard_db
+
+          echo "Attente de PostgreSQL..."
+          for i in $(seq 1 30); do
+            if docker exec finguard_db pg_isready -U ekynoxs -d finguard_db >/dev/null 2>&1; then
+              echo "PostgreSQL est prêt."
+              break
+            fi
+            sleep 2
+          done
+
+          TABLE_EXISTS=$(docker exec finguard_db psql -U ekynoxs -d finguard_db -tAc "SELECT to_regclass('public.profile');" || true)
+          if [ -z "$TABLE_EXISTS" ]; then
+            echo "Base vide détectée : import automatique de finguard_db_backup.sql..."
+            docker exec -i finguard_db psql -U ekynoxs -d finguard_db < finguard_db_backup.sql
+          else
+            echo "Schéma déjà présent (public.profile trouvé) : import ignoré."
+          fi
+
           docker-compose -f ${COMPOSE_FILE} up -d --force-recreate --no-deps $SERVICES
         '''
       }

@@ -7,7 +7,7 @@ pipeline {
     IMAGE_TAG = "${env.BUILD_NUMBER}"
     // Tous les services applicatifs (12 APIs + frontend)
     SERVICES = "api-prediction api-database api-company api-dashboard api-historique api-entreprise api-login api-profile api-profile-8010 api-register api-forgot api-profile-8090 frontend"
-    // Conteneurs applicatifs recréés à chaque deploy (on garde finguard_db intact)
+    // Conteneurs applicatifs recréés à chaque deploy
     CONTAINERS = "prediction database company dashboard historique entreprise login profile_api profile_db register forgot profile_service finguard_frontend"
   }
 
@@ -41,8 +41,33 @@ pipeline {
             echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin
 
             for svc in $SERVICES; do
-              LOCAL_IMG="finguard-${svc}:latest"
+              SHORT_SVC="${svc#api-}"
+              LOCAL_IMG=""
+
+              for candidate in \
+                "finguard-${svc}:latest" \
+                "finguard-${SHORT_SVC}:latest" \
+                "finguard_${svc}:latest" \
+                "finguard_${SHORT_SVC}:latest"
+              do
+                if docker image inspect "$candidate" >/dev/null 2>&1; then
+                  LOCAL_IMG="$candidate"
+                  break
+                fi
+              done
+
+              if [ -z "$LOCAL_IMG" ]; then
+                LOCAL_IMG=$(docker images --format "{{.Repository}}:{{.Tag}}" | grep -E "finguard[-_]${svc}:|finguard[-_]${SHORT_SVC}:" | head -n 1 || true)
+              fi
+
+              if [ -z "$LOCAL_IMG" ]; then
+                echo "ERROR: Image locale introuvable pour le service $svc"
+                docker images
+                exit 1
+              fi
+
               REMOTE_REPO="${DH_USER}/finguard-${svc}"
+              echo "Tagging $LOCAL_IMG -> ${REMOTE_REPO}:${IMAGE_TAG} et :latest"
 
               docker tag "$LOCAL_IMG" "${REMOTE_REPO}:${IMAGE_TAG}"
               docker tag "$LOCAL_IMG" "${REMOTE_REPO}:latest"

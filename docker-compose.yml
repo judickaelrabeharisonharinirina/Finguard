@@ -44,6 +44,22 @@ services:
     networks:
       - finguard-net
 
+  finguard_db:
+    image: postgres:16
+    container_name: finguard_db
+    environment:
+      POSTGRES_USER: ekynoxs
+      POSTGRES_PASSWORD: Lauma123
+      POSTGRES_DB: finguard_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - finguard-net
+
   api-company:
     build:
       context: ./api
@@ -133,6 +149,9 @@ services:
     command: ["uvicorn", "api:app", "--app-dir", "/app/login", "--host", "0.0.0.0", "--port", "8007"]
     environment:
       PYTHONPATH: /app
+      JWT_SECRET_KEY: "1bfa2050f948922b3db6a489d966b48998e63db94abb3d9a086bc5e994e7d447"
+      JWT_ALGORITHM: "HS256"
+      JWT_EXPIRE_MINUTES: "480"
       DB_HOST: finguard_db
       DB_PORT: "5432"
       DB_NAME: finguard_db
@@ -256,4 +275,8 @@ services:
 
 networks:
   finguard-net:
-    external: true
+    
+
+volumes:
+  postgres_data:
+    

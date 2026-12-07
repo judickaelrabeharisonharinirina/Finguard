@@ -149,9 +149,6 @@ services:
     command: ["uvicorn", "api:app", "--app-dir", "/app/login", "--host", "0.0.0.0", "--port", "8007"]
     environment:
       PYTHONPATH: /app
-      JWT_SECRET_KEY: "1bfa2050f948922b3db6a489d966b48998e63db94abb3d9a086bc5e994e7d447"
-      JWT_ALGORITHM: "HS256"
-      JWT_EXPIRE_MINUTES: "480"
       DB_HOST: finguard_db
       DB_PORT: "5432"
       DB_NAME: finguard_db

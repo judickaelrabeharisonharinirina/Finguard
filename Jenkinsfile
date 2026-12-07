@@ -60,9 +60,9 @@ pipeline {
     stage('Deploy') {
       steps {
         sh '''
-          docker rm -f $CONTAINERS || true
-          docker-compose -f ${COMPOSE_FILE} up -d --force-recreate --no-deps $SERVICES
+          docker rm -f $CONTAINERS finguard_db || true
           docker-compose -f ${COMPOSE_FILE} up -d finguard_db
+          docker-compose -f ${COMPOSE_FILE} up -d --force-recreate --no-deps $SERVICES
         '''
       }
     }

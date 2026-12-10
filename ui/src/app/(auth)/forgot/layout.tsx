@@ -1,12 +1,12 @@
-import { link } from "fs";
-import Link from "next/link";
 import { Metadata } from "next";
+import logo from '@assets/LOGO.png'
 export const metadata: Metadata = {
   title:{
-    default :"Financial Guarden AI",
+    default :"Mot de passe oublié | Financial Guardian",
     template: "%s | Authentification",
   },
-  description :"Page d'authentification"
+  description :"Page de recuperation de compte",
+  icons : logo.src
 }
 export default function ForgotLayout({
   children,

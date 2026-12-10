@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { Metadata } from "next";
 
+import logo from '@assets/LOGO.png'
 export const metadata: Metadata = {
-  title: {
-    default: "Financial Guarden AI",
-    template: "%s | Authentification",
+  title:{
+    default :"Listes des entreprises | Financial Guardian",
+    template: "%s | Interface utilisateur",
   },
-  description: "Page d'authentification",
-};
+  description :"Page d'information des entreprise",
+  icons : logo.src
+}
+
 
 export default function DashboardLayout({
   children,

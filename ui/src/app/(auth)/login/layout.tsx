@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import NavLinks from "./navlinks";//  On importe le composant de navigation ici
 import "./css/style.css";
-
+import logo from "@assets/LOGO.png"
 // Les métadonnées fonctionnent car nous sommes dans un Server Component (pas de "use client")
 export const metadata: Metadata = {
   title: {
-    default: "FinGuard AI - Authentification",
-    template: "%s | FinGuard AI",
+    default: "Connexion | Financial Guardian",
+    template: "%s | FinGuard",
   },
-  description: "Espace de connexion et gestion d'accès FinGuard AI",
+  description: "Espace de connexion et gestion d'accès FinGuard",
+  icons : logo.src
+
 };
 
 export default function LoginLayout({

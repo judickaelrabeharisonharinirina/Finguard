@@ -35,7 +35,7 @@ export const NAV_ITEMS = [
 //  - parametre  → app/dashboard/parametre/page.tsx
 export const NAV_ROUTES = {
   accueil: '/dashboard/acceuil',
-  requete: '/dashboard',
+  requete: '/dashboard/requette',
   entreprise: '/dashboard/entreprise',
   historique: '/dashboard/historique',
   parametre: '/dashboard/parametre',

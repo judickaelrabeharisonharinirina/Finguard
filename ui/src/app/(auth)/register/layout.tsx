@@ -1,12 +1,13 @@
-import { link } from "fs";
-import Link from "next/link";
 import { Metadata } from "next";
+import logo from "@assets/LOGO.png"
 export const metadata: Metadata = {
   title:{
-    default :"Financial Guarden AI",
+    default :"Inscription | Financial Guardian",
     template: "%s | Authentification",
   },
-  description :"Page d'authentification"
+  description :"Page d'inscription pour les nouveaux utilisateurs",
+  icons : logo.src
+
 }
 const navlink = [{
   name:'Register', href :'/register'}
